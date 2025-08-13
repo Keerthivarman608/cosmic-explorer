@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cosmic Explorer – NASA APOD</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="container">
+    <h1>🌌 Cosmic Explorer</h1>
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous day">⟵ Prev</button>
+      <input type="date" id="datePicker" aria-label="Pick a date">
+      <button id="nextBtn" aria-label="Next day">Next ⟶</button>
+      <button id="themeToggle" aria-label="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="mediaSection" class="card">
+      <div id="loader" class="loader" hidden>Loading…</div>
+      <img id="apodImage" class="media" alt="" hidden />
+      <iframe id="apodVideo" class="media" frameborder="0" allowfullscreen hidden></iframe>
+    </section>
+
+    <section id="infoSection" class="card">
+      <h2 id="apodTitle">Title</h2>
+      <div class="meta">
+        <span id="apodDate"></span>
+        <span id="apodCopyright"></span>
+      </div>
+      <p id="apodExplanation">Explanation will appear here.</p>
+      <div class="actions">
+        <a id="downloadBtn" class="btn" href="#" download hidden>⬇ Download Image</a>
+        <a id="hdBtn" class="btn" href="#" target="_blank" rel="noopener" hidden>HD Version ↗</a>
+      </div>
+      <div id="errorBox" class="error" hidden></div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Data courtesy of NASA APOD • <a href="https://api.nasa.gov/" target="_blank" rel="noopener">api.nasa.gov</a></small>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
